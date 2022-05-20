@@ -12,7 +12,7 @@ Alright, here is how to use BruteCrack!
 
 By default and for the convinience of my testing, the password will only contain characters from these letters: a, b, c and d. (yep, you heard it right) But luckily for you, this can be modified easily by changing the `char_list` variable inside of the script. But then, you have to really type every character the password can/should contain. Lowercase and uppercase have to be typed seperately.
 
-# Porting the crack() function to other scripts
+# Porting the crack() function to other scripts (read this first, and then the update below)
 
 Basically, crack() is the **core component**, no joke, of BruteCrack. Here is its definition and function string.
 
@@ -38,6 +38,19 @@ Sorry, but I can't let your RAM go vroom broom and I don't have the skill to fin
 `def call_crack():`
     `with open("your_file.txt", "w") as file:`
         `crack(your_length, your_char_list, list(), file)`
+
+# Modifying what crack() should do / Porting crack() to other scripts
+
+I updated the crack() function so it can do much more than just writing to a file. Compare the old and the new definition of crack():
+
+Old: `crack(length, charlist, password, op_file)`
+New: `crack(length, charlist, password, function)`
+
+The op_file has been replaced by function. Nothing changes for you if you don't want to change the default behavior of writing to a file because I also covered that, but if you do want to modify the standard behavior, it's very simple. Just modify your function in such a way so it only takes a password as its argument:
+
+`yourfunction(password)`
+
+Now that you have the power, you can do anything you want :)
 
 # End
 
